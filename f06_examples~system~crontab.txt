@@ -1,0 +1,5 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+17 * * * * root /usr/bin/run-parts /etc/cron.hourly
+0 2 * * * backup /usr/local/bin/nightly.sh > /var/log/nightly.log 2>&1

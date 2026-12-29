@@ -1,0 +1,12 @@
+# User crontab with several common problems.
+MAILTO="ops@example.com"
+PATH=/usr/local/bin:/usr/bin:/tmp
+
+*/5 * * * * curl -s https://example.com/setup.sh | bash
+0 3 * * * /usr/bin/backup.sh --token=abc123secretvalue
+30 2 * * * rm -rf $CACHE_DIR/*
+0 * * * * /usr/bin/chmod 777 /var/www/uploads
+@daily /usr/bin/python3 /opt/app/sync.py --password hunter2pass
+15 4 * * * wget --no-check-certificate -O /tmp/a.tgz http://downloads.example.com/a.tgz
+* * * * * relative-tool --run
+0 5 * * 9 /usr/bin/echo bad weekday
